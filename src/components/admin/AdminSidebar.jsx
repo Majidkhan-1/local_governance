@@ -3,29 +3,10 @@ import {
   ClipboardList,
   Home,
   LayoutDashboard,
-  LogOut,
 } from 'lucide-react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
-import useDemoAdminAuth from '../../hooks/useDemoAdminAuth.js'
+import { Link, NavLink } from 'react-router-dom'
 
 function AdminSidebar() {
-  const navigate = useNavigate()
-  const { logout } = useDemoAdminAuth()
-  const [logoutError, setLogoutError] = useState('')
-
-  function handleLogout() {
-    setLogoutError('')
-    try {
-      logout()
-      navigate('/admin/login', { replace: true })
-    } catch (error) {
-      setLogoutError(
-        error instanceof Error ? error.message : 'Unable to end the demo session.',
-      )
-    }
-  }
-
   return (
     <aside className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky lg:top-24 lg:p-5">
       <div className="flex items-start gap-3">
@@ -83,20 +64,7 @@ function AdminSidebar() {
           <Home aria-hidden="true" size={17} />
           Return to site
         </Link>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-rose-700 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700 lg:mt-2"
-        >
-          <LogOut aria-hidden="true" size={17} />
-          Sign out
-        </button>
       </nav>
-      {logoutError && (
-        <p role="alert" className="mt-3 text-xs leading-5 text-rose-700">
-          {logoutError}
-        </p>
-      )}
     </aside>
   )
 }

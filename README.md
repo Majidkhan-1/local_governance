@@ -55,28 +55,15 @@ The Vite build uses the repository subpath on GitHub Actions. The Pages
 - Review total, pending, under-review, in-progress, and resolved counts in the
   admin dashboard.
 - Change a suggestion's status or delete it after confirmation.
-- Sign in to the demo admin panel with the sample credentials shown on its login
-  page.
 - Persist suggestions in Local Storage and initialize demo suggestions when
   the storage key is absent.
 - Responsive navigation, cards, and admin controls for mobile through desktop.
 
-The admin panel is a learning/demo interface, **not a protected admin system**.
-The demo login is client-side only: credentials are included in the public
-frontend and an informed user can bypass the route check. It does not provide
-real identity verification or access control. Use a backend or a trusted
-authentication provider for production.
+The admin panel is a public learning/demo interface, **not a protected admin
+system**. Anyone who can access the app can open the dashboard and manage
+suggestions. Do not use it for sensitive data.
 The dashboard's **Pending** count represents suggestions whose status is
 `Submitted`.
-
-### Demo login credentials
-
-- Email: `demo-admin@example.com`
-- Username: `demo-admin`
-- Password: `governance-demo`
-
-Sign in with either the demo email or username. These are public demo values,
-not secrets.
 
 ## Routes
 
@@ -86,8 +73,7 @@ not secrets.
 | `/submit` | Submit a suggestion |
 | `/suggestions` | Search and filter community suggestions |
 | `/suggestions/:id` | View a suggestion's details |
-| `/admin/login` | Demo admin sign-in |
-| `/admin` | Demo admin dashboard |
+| `/admin` | Public demo admin dashboard |
 
 ## Project structure
 
@@ -124,7 +110,3 @@ storage. It is not a secure database: users can inspect or edit it, browser
 storage may be unavailable or full, and there is no backup or multi-user
 synchronization. Storage errors are surfaced in the app. Invalid saved data is
 left untouched rather than being silently replaced with demo records.
-
-The demo admin session uses `sessionStorage` and ends when the browser tab
-session ends or the user signs out. This is only a convenience for the demo;
-session storage is editable by the user and is not security.

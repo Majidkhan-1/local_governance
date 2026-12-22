@@ -1,11 +1,9 @@
-import { Link, Navigate, Route, Routes } from 'react-router-dom'
+import { Link, Route, Routes } from 'react-router-dom'
 import HomePage from '../pages/HomePage.jsx'
 import SubmitSuggestionPage from '../pages/SubmitSuggestionPage.jsx'
 import SuggestionsPage from '../pages/SuggestionsPage.jsx'
 import SuggestionDetailsPage from '../pages/SuggestionDetailsPage.jsx'
 import AdminDashboardPage from '../pages/AdminDashboardPage.jsx'
-import AdminLoginPage from '../pages/AdminLoginPage.jsx'
-import useDemoAdminAuth from '../hooks/useDemoAdminAuth.js'
 
 function NotFoundPage() {
   return (
@@ -36,20 +34,9 @@ function AppRoutes() {
       <Route path="/submit" element={<SubmitSuggestionPage />} />
       <Route path="/suggestions" element={<SuggestionsPage />} />
       <Route path="/suggestions/:id" element={<SuggestionDetailsPage />} />
-      <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/admin" element={<ProtectedAdminRoute />} />
+      <Route path="/admin" element={<AdminDashboardPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
-  )
-}
-
-function ProtectedAdminRoute() {
-  const { isAuthenticated } = useDemoAdminAuth()
-
-  return isAuthenticated ? (
-    <AdminDashboardPage />
-  ) : (
-    <Navigate to="/admin/login" replace />
   )
 }
 

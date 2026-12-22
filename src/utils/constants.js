@@ -18,7 +18,3 @@ export const SUGGESTION_STATUSES = [
 ]
 
 export const DEFAULT_SUGGESTION_STATUS = 'Submitted'
-
-export const DEMO_ADMIN_USERNAME = 'demo-admin'
-export const DEMO_ADMIN_EMAIL = 'demo-admin@example.com'
-export const DEMO_ADMIN_PASSWORD = 'governance-demo'
