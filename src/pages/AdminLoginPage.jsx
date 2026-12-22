@@ -27,7 +27,9 @@ function AdminLoginPage() {
       if (login(credentials)) {
         navigate('/admin', { replace: true })
       } else {
-        setFormError('The demo username or password is incorrect.')
+        setFormError(
+          'Sign-in failed. Use the displayed demo username and password; email accounts are not supported.',
+        )
       }
     } catch (error) {
       setFormError(
@@ -59,8 +61,8 @@ function AdminLoginPage() {
           Demo sign in
         </h1>
         <p className="mt-3 text-sm leading-6 text-slate-600">
-          Sign in to open the admin dashboard. This frontend-only demo does not
-          provide real authentication or protect data.
+          Use the demo username below, not an email address. This frontend-only
+          demo does not provide real accounts or protect data.
         </p>
 
         <div className="mt-5 flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
@@ -92,7 +94,7 @@ function AdminLoginPage() {
               htmlFor="admin-username"
               className="mb-1.5 block text-sm font-semibold text-slate-800"
             >
-              Username
+              Demo username (not email)
             </label>
             <input
               id="admin-username"

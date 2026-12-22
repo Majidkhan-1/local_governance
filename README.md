@@ -74,7 +74,8 @@ The dashboard's **Pending** count represents suggestions whose status is
 - Username: `demo-admin`
 - Password: `governance-demo`
 
-These are public demo values, not secrets.
+Sign in with the username (not an email address). These are public demo values,
+not secrets.
 
 ## Routes
 
