@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A community platform for sharing local governance suggestions and concerns."
+    />
+    <title>Local Governance Suggestion Box</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const basePath = '/local_governance'
+      const redirectPath = new URLSearchParams(window.location.search).get('p')
+
+      if (redirectPath) {
+        const normalizedPath = redirectPath.startsWith('/')
+          ? redirectPath
+          : `/${redirectPath}`
+        window.history.replaceState(null, '', `${basePath}${normalizedPath}`)
+      }
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

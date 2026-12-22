@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Governance Suggestion Box</title>
+    <script>
+      const basePath = '/local_governance'
+      const route =
+        window.location.pathname.slice(basePath.length) +
+        window.location.search +
+        window.location.hash
+
+      window.location.replace(
+        `${basePath}/?p=${encodeURIComponent(route || '/')}`,
+      )
+    </script>
+  </head>
+  <body>
+    <p>
+      This page is not available.
+      <a href="/local_governance/">Return to the application</a>
+    </p>
+  </body>
+</html>
