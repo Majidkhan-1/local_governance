@@ -31,6 +31,17 @@ Run the configured linter with:
 npm run lint
 ```
 
+## Deploying to Netlify
+
+The published site is:
+
+```text
+https://local-governance-suggestion-box.netlify.app/
+```
+
+`netlify.toml` builds the app with `npm run build` and publishes `dist`.
+`public/_redirects` keeps client-side routes such as `/admin` working on refresh.
+
 ## Deploying to GitHub Pages
 
 The GitHub Actions workflow builds and deploys the site whenever changes are
