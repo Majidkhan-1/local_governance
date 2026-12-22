@@ -69,6 +69,13 @@ authentication provider for production.
 The dashboard's **Pending** count represents suggestions whose status is
 `Submitted`.
 
+### Demo login credentials
+
+- Username: `demo-admin`
+- Password: `governance-demo`
+
+These are public demo values, not secrets.
+
 ## Routes
 
 | Route | Purpose |
