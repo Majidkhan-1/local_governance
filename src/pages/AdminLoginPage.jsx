@@ -3,6 +3,7 @@ import { ArrowLeft, KeyRound, ShieldAlert } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import useDemoAdminAuth from '../hooks/useDemoAdminAuth.js'
 import {
+  DEMO_ADMIN_EMAIL,
   DEMO_ADMIN_PASSWORD,
   DEMO_ADMIN_USERNAME,
 } from '../utils/constants.js'
@@ -10,7 +11,10 @@ import {
 function AdminLoginPage() {
   const navigate = useNavigate()
   const { login, error: sessionError } = useDemoAdminAuth()
-  const [credentials, setCredentials] = useState({ username: '', password: '' })
+  const [credentials, setCredentials] = useState({
+    identifier: '',
+    password: '',
+  })
   const [formError, setFormError] = useState('')
 
   function handleChange(event) {
@@ -28,7 +32,7 @@ function AdminLoginPage() {
         navigate('/admin', { replace: true })
       } else {
         setFormError(
-          'Sign-in failed. Use the displayed demo username and password; email accounts are not supported.',
+          'Sign-in failed. Use the displayed demo email or username and password.',
         )
       }
     } catch (error) {
@@ -61,8 +65,8 @@ function AdminLoginPage() {
           Demo sign in
         </h1>
         <p className="mt-3 text-sm leading-6 text-slate-600">
-          Use the demo username below, not an email address. This frontend-only
-          demo does not provide real accounts or protect data.
+          Use either demo identifier below. This frontend-only demo does not
+          provide real accounts or protect data.
         </p>
 
         <div className="mt-5 flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
@@ -79,7 +83,11 @@ function AdminLoginPage() {
 
         <div className="mt-5 rounded-lg bg-slate-50 px-4 py-3 text-sm text-slate-700">
           <p>
-            <span className="font-semibold">Demo username:</span>{' '}
+            <span className="font-semibold">Demo email:</span>{' '}
+            <code>{DEMO_ADMIN_EMAIL}</code>
+          </p>
+          <p className="mt-1">
+            <span className="font-semibold">Or username:</span>{' '}
             <code>{DEMO_ADMIN_USERNAME}</code>
           </p>
           <p className="mt-1">
@@ -91,17 +99,18 @@ function AdminLoginPage() {
         <form noValidate onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label
-              htmlFor="admin-username"
+              htmlFor="admin-identifier"
               className="mb-1.5 block text-sm font-semibold text-slate-800"
             >
-              Demo username (not email)
+              Email or demo username
             </label>
             <input
-              id="admin-username"
-              name="username"
-              value={credentials.username}
+              id="admin-identifier"
+              name="identifier"
+              value={credentials.identifier}
               onChange={handleChange}
               autoComplete="username"
+              placeholder="Email or demo username"
               required
               className="w-full rounded-lg border border-slate-300 px-3.5 py-3 text-sm text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
             />

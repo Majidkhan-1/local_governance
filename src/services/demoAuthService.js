@@ -1,4 +1,5 @@
 import {
+  DEMO_ADMIN_EMAIL,
   DEMO_ADMIN_PASSWORD,
   DEMO_ADMIN_USERNAME,
 } from '../utils/constants.js'
@@ -25,8 +26,21 @@ export function hasDemoAdminSession() {
   }
 }
 
-export function signInDemoAdmin({ username, password }) {
-  if (username !== DEMO_ADMIN_USERNAME || password !== DEMO_ADMIN_PASSWORD) {
+export function signInDemoAdmin({ identifier, password }) {
+  if (typeof identifier !== 'string' || typeof password !== 'string') {
+    return false
+  }
+
+  const normalizedIdentifier = identifier.trim().toLowerCase()
+  const validIdentifiers = [
+    DEMO_ADMIN_EMAIL.toLowerCase(),
+    DEMO_ADMIN_USERNAME.toLowerCase(),
+  ]
+
+  if (
+    !validIdentifiers.includes(normalizedIdentifier) ||
+    password !== DEMO_ADMIN_PASSWORD
+  ) {
     return false
   }
 
